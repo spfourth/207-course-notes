@@ -1,10 +1,5 @@
-import java.awt.FlowLayout;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
+import java.awt.*;
+import javax.swing.*;
 
 /**
  * Exercise (Chapter 4: GUIs with Swing) — matching a layout.
@@ -32,25 +27,32 @@ public class RegistrationForm {
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
-    return panel;
+      JPanel rootPanel = new JPanel(new BorderLayout(0, 10));
+      rootPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+      JPanel fieldsPanel = new JPanel(new GridLayout(2, 2, 8, 8));
+      fieldsPanel.add(new JLabel("First name:"));
+      fieldsPanel.add(new JTextField(12));
+      fieldsPanel.add(new JLabel("Last name:"));
+      fieldsPanel.add(new JTextField(12));
+
+      JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 0));
+      buttonPanel.add(new JButton("Submit"));
+      buttonPanel.add(new JButton("Cancel"));
+
+      rootPanel.add(fieldsPanel, BorderLayout.CENTER);
+      rootPanel.add(buttonPanel, BorderLayout.SOUTH);
+      return rootPanel;
   }
 
-  /** Shows the form in a window so you can compare it with the target picture. */
-  public static void main(String[] args) {
-    SwingUtilities.invokeLater(
-        () -> {
-          JFrame frame = new JFrame("Registration");
-          frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-          frame.setContentPane(buildForm());
-          frame.pack();
-          frame.setVisible(true);
-        });
-  }
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(
+                () -> {
+                    JFrame frame = new JFrame("Registration");
+                    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+                    frame.setContentPane(buildForm());
+                    frame.pack();
+                    frame.setVisible(true);
+                });
+    }
 }
